@@ -8,6 +8,7 @@ import '../../../../models/models.dart';
 import '../../../../utils/constants.dart';
 import '../../../../view/profile/widget/repeated_list.dart';
 import '../../../data/dummy_data.dart';
+import '../../../../screens/webview_screen.dart';
 
 class BodyProfile extends StatefulWidget {
   const BodyProfile({Key? key}) : super(key: key);
@@ -38,6 +39,8 @@ class _BodyProfileState extends State<BodyProfile> {
           ),
           middleDashboard(width, height),
           bottomSection(width, height),
+          SizedBox(height: 20),
+          _buildPointExpertButton(),
         ],
       ),
     );
@@ -322,6 +325,33 @@ class _BodyProfileState extends State<BodyProfile> {
                   fontSize: 18),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPointExpertButton() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+      child: SizedBox(
+        width: double.infinity,
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => const WebViewScreen(),
+              ),
+            );
+          },
+          child: const Text('Open Point Expert'),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppConstantsColor.materialButtonColor,
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
         ),
       ),
     );

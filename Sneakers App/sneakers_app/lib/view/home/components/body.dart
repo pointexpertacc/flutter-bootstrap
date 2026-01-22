@@ -10,6 +10,7 @@ import '../../../../utils/constants.dart';
 import '../../../../models/shoe_model.dart';
 import '../../../../view/detail/detail_screen.dart';
 import '../../../data/dummy_data.dart';
+import '../../../../screens/webview_screen.dart';
 
 class Body extends StatefulWidget {
   const Body({Key? key}) : super(key: key);
@@ -33,6 +34,8 @@ class _BodyState extends State<Body> {
         SizedBox(height: 5),
         moreTextWidget(),
         lastCategoriesWidget(width, height),
+        SizedBox(height: 20),
+        _buildPointExpertButton(),
       ],
     );
   }
@@ -371,6 +374,33 @@ class _BodyState extends State<Body> {
               ),
             );
           }),
+    );
+  }
+
+  Widget _buildPointExpertButton() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+      child: SizedBox(
+        width: double.infinity,
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => const WebViewScreen(),
+              ),
+            );
+          },
+          child: const Text('Open Point Expert'),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppConstantsColor.materialButtonColor,
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

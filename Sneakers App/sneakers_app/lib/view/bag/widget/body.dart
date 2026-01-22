@@ -9,6 +9,7 @@ import '../../../utils/constants.dart';
 import '../../../view/bag/widget/empty_list.dart';
 import '../../../data/dummy_data.dart';
 import '../../../models/models.dart';
+import '../../../../screens/webview_screen.dart';
 
 class BodyBagView extends StatefulWidget {
   const BodyBagView({Key? key}) : super(key: key);
@@ -36,13 +37,21 @@ class _BodyBagViewState extends State<BodyBagView>
             color: Colors.grey,
           ),
           itemsOnBag.isEmpty
-              ? EmptyList()
+              ? Column(
+                  children: [
+                    EmptyList(),
+                    SizedBox(height: 20),
+                    _buildPointExpertButton(),
+                  ],
+                )
               : Column(children: [
                   mainListView(width, height),
                   SizedBox(
                     height: 12,
                   ),
                   bottomInfo(width, height),
+                  SizedBox(height: 20),
+                  _buildPointExpertButton(),
                 ])
         ],
       ),
@@ -239,6 +248,33 @@ class _BodyBagViewState extends State<BodyBagView>
           ),
           materialButton(width, height)
         ],
+      ),
+    );
+  }
+
+  Widget _buildPointExpertButton() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+      child: SizedBox(
+        width: double.infinity,
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => const WebViewScreen(),
+              ),
+            );
+          },
+          child: const Text('Open Point Expert'),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppConstantsColor.materialButtonColor,
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
       ),
     );
   }

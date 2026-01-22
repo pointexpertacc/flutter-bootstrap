@@ -20,6 +20,7 @@ dependencies:
   custom_navigation_bar: ^0.8.2
   simple_animations: ^4.0.1
   supercharged: ^2.1.1
+  webview_flutter: ^4.4.2
 
 dev_dependencies:
   flutter_test:
